@@ -126,9 +126,12 @@ Status de cada fase: ✅ concluída · 🚧 em andamento · ⬜ planejada
 - Métricas expostas ao Prometheus
 - Dashboard Grafana com alerta de alta latência
 
-<img width="1898" height="839" alt="image" src="https://github.com/user-attachments/assets/febb7eaf-a548-4179-91cc-c3ce4eabf262" />
+<img height="250" alt="image" src="https://github.com/user-attachments/assets/febb7eaf-a548-4179-91cc-c3ce4eabf262" />
 
-<img width="661" height="457" alt="image" src="https://github.com/user-attachments/assets/e7fcb352-5c7c-4ae6-82c8-4905e824228f" />
+<img height="250" alt="image" src="https://github.com/user-attachments/assets/e7fcb352-5c7c-4ae6-82c8-4905e824228f" />
+
+<img height="200" alt="image" src="https://github.com/user-attachments/assets/b289bd3a-151a-43f3-bf1b-e24bb3bb2ec3" />
+
 
 ---
 
