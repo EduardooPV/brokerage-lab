@@ -11,10 +11,6 @@ import { CorrelationContext } from './common/context/correlation.context';
     LoggerModule.forRoot({
       pinoHttp: {
         autoLogging: true,
-        transport:
-          process.env.NODE_ENV !== 'production'
-            ? { target: 'pino-pretty' }
-            : undefined,
         mixin() {
           return { correlationId: CorrelationContext.get() };
         },

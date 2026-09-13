@@ -13,8 +13,8 @@ dev: infra
 	pkill -f "npm[ ]run[ ]start:dev" || true
 	fuser -k 5089/tcp || true
 	sleep 5
-	cd api/CorretoraApi && dotnet watch run &
-	cd bff && npm run start:dev &
+	cd bff && npm run start:dev 2>&1 | tee logs/bff.log &
+	cd api/CorretoraApi && dotnet watch run 2>&1 | tee logs/api.log &
 	cd web && npm run dev; $(MAKE) stop
 
 stop:

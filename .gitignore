@@ -5,6 +5,7 @@ CLAUDE.md
 api/**/bin/
 api/**/obj/
 api/**/*.user
+api/**/logs
 **/appsettings.Development.json
 
 # Nestjs
@@ -13,6 +14,7 @@ bff/dist/
 bff/.eslintcache
 bff/.prettiercache
 bff/.env
+bff/logs
 
 # Web
 web/node_modules/

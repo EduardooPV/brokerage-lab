@@ -157,6 +157,8 @@ Cada fase tem sua própria branch e pode ser executada de forma isolada.
 | Keycloak (admin)     | http://localhost:8080/admin               | admin   | admin |
 | RabbitMQ Management  | http://localhost:15672                    | guest   | guest |
 | Redis Insight        | http://localhost:8001                     | —       | —     |
+| Grafana              | http://localhost:3001                     | admin   | admin |
+| Loki                 | http://localhost:3100                     | —       | —     |
 
 > **Keycloak:** o realm `corretora` e o client `corretora-web` são criados manualmente na primeira execução. Credenciais de usuário de teste criadas pelo próprio Keycloak via registro na tela de login.
 >

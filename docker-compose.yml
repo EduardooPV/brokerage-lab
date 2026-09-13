@@ -37,7 +37,33 @@ services:
       - "8001:5540"
     depends_on:
       - redis
+  loki:
+    image: grafana/loki:3.0.0
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./infra/loki/loki-config.yml:/etc/loki/local-config.yaml
+    command: -config.file=/etc/loki/local-config.yaml
+  promtail:
+    image: grafana/promtail:3.0.0
+    volumes:
+      - ./infra/promtail/promtail-config.yml:/etc/promtail/config.yml
+      - ./bff/logs:/logs/bff
+      - ./api/CorretoraApi/logs:/logs/api
+    command: -config.file=/etc/promtail/config.yml
+    depends_on:
+      - loki
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - loki
 
 volumes:
   postgres_data:
   keycloak_data:
+  grafana_data:
