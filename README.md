@@ -118,7 +118,7 @@ Status de cada fase: ✅ concluída · 🚧 em andamento · ⬜ planejada
 
 ---
 
-### Fase 5 — Observabilidade e Logging 🚧 em andamento
+### Fase 5 — Observabilidade e Logging ✅
 **Goal:** Investigação rápida de incidentes.
 
 - `correlationId` gerado na borda e propagado via `AsyncLocalStorage`
@@ -127,6 +127,8 @@ Status de cada fase: ✅ concluída · 🚧 em andamento · ⬜ planejada
 - Dashboard Grafana com alerta de alta latência
 
 <img width="1898" height="839" alt="image" src="https://github.com/user-attachments/assets/febb7eaf-a548-4179-91cc-c3ce4eabf262" />
+
+<img width="661" height="457" alt="image" src="https://github.com/user-attachments/assets/e7fcb352-5c7c-4ae6-82c8-4905e824228f" />
 
 ---
 
