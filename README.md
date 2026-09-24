@@ -51,7 +51,7 @@ A stack cobre o ciclo completo de uma aplicação financeira de produção: fron
 | Cache           | Redis                              |
 | Mensageria      | RabbitMQ                           |
 | Auth            | Keycloak (OIDC/PKCE)               |
-| Observabilidade | Grafana, Prometheus, Loki          |
+| Observabilidade | Grafana + Loki + Promtail          |
 | Infraestrutura  | Docker Compose (local)             |
 
 ---
@@ -110,7 +110,7 @@ Status de cada fase: ✅ concluída · 🚧 em andamento · ⬜ planejada
 ### Fase 4 — Cache e Performance (Redis) ✅
 **Goal:** Reduzir latência em leituras de preço.
 
-- `GET /assets/price` consulta Redis antes do banco
+- `GET /assets/:id/price` consulta Redis antes do banco
 - Cache HIT retorna direto; MISS busca no banco e escreve no Redis com TTL
 - Invalidação ativa na mudança de preço
 
@@ -122,9 +122,9 @@ Status de cada fase: ✅ concluída · 🚧 em andamento · ⬜ planejada
 **Goal:** Investigação rápida de incidentes.
 
 - `correlationId` gerado na borda e propagado via `AsyncLocalStorage`
-- Logs estruturados em JSON enviados ao Loki
-- Métricas expostas ao Prometheus
-- Dashboard Grafana com alerta de alta latência
+- Logs estruturados em JSON: pino no BFF, Serilog no .NET
+- Pipeline: stdout → arquivo → Promtail → Loki
+- Dashboard Grafana com p95 de latência e alerta quando p95 > 2s
 
 <img height="250" alt="image" src="https://github.com/user-attachments/assets/febb7eaf-a548-4179-91cc-c3ce4eabf262" />
 
@@ -142,15 +142,13 @@ Status de cada fase: ✅ concluída · 🚧 em andamento · ⬜ planejada
 
 cp bff/.env.example bff/.env
 
-make infra        # sobe Postgres, Keycloak, RabbitMQ e Redis
+make infra        # sobe Postgres, Keycloak, RabbitMQ, Redis, Loki, Promtail e Grafana
 make dev          # sobe a infra e roda API (.NET), BFF (NestJS) e Web (Vue)
 make stop         # para os processos e os containers
 make infra-reset  # recria a infra do zero (apaga os volumes)
 ```
 
 Sem o Makefile, a infraestrutura sobe com `docker compose up -d`.
-
-Cada fase tem sua própria branch e pode ser executada de forma isolada.
 
 ---
 
