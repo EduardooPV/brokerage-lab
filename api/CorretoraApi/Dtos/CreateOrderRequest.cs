@@ -13,6 +13,6 @@ public class CreateOrderRequest
   public int Quantity { get; set; }
 
   /// <summary>Tipo da operação: Buy ou Sell.</summary>
-  [EnumDataType(typeof(OrderType), ErrorMessage = "O tipo deve ser Buy ou Sell.")]
+  [RegularExpression("(?i:buy|sell)", ErrorMessage = "O tipo deve ser Buy ou Sell.")]
   public required string Type { get; set; }
 }
