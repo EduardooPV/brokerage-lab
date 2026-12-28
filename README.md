@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/EduardooPV/brokerage-lab/actions/workflows/ci.yml"><img src="https://github.com/EduardooPV/brokerage-lab/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3" />
   <img src="https://img.shields.io/badge/NestJS-BFF-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS" />
   <img src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 8" />
@@ -168,6 +169,20 @@ Sem o Makefile, a infraestrutura sobe com `docker compose up -d`.
 > **Keycloak:** o realm `corretora` e o client `corretora-web` são criados manualmente na primeira execução. Credenciais de usuário de teste criadas pelo próprio Keycloak via registro na tela de login.
 >
 > **Redis Insight:** ao abrir pela primeira vez, adicione uma conexão com hostname `redis` e porta `6379` (use o nome do serviço Docker, não `localhost`).
+
+---
+
+## Testes
+
+```bash
+# API: criação de ordem (saldo, idempotência, validação), com SQLite em memória
+dotnet test api/CorretoraApi.Tests
+
+# BFF: autenticação, papéis e repasse da chave de idempotência
+cd bff && npm test
+```
+
+O CI roda os dois, mais o lint do BFF e o build do BFF e do Web, a cada push e PR.
 
 ---
 

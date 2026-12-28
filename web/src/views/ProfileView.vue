@@ -33,7 +33,7 @@ function parseToken() {
   const token = sessionStorage.getItem('access-token');
   if (!token) return {};
   try {
-    return JSON.parse(atob(token.split('.')[1]));
+    return JSON.parse(atob(token.split('.')[1] ?? ''));
   } catch {
     return {};
   }
